@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JJ Decoded — The Juvenile Justice System Explained</title>
+  <meta name="description" content="10+ years inside the Florida DJJ system. Real information for Black and Latino families navigating juvenile justice — from someone who worked inside it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://gumroad.com/js/gumroad.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-deep:    #080F1A;
+      --bg-surface: #0E1A2B;
+      --bg-card:    #162035;
+      --bg-card-hover: #1C2A44;
+      --gold:       #F5A623;
+      --gold-dim:   rgba(245,166,35,0.15);
+      --crimson:    #E63946;
+      --navy:       #1B2A4A;
+      --text-1:     #F0EAE0;
+      --text-2:     #8A9AB5;
+      --text-3:     #5A6E8A;
+      --border:     rgba(245,166,35,0.12);
+      --radius:     10px;
+      --transition: 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--bg-deep);
+      color: var(--text-1);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── UTILITY ─── */
+    .section-label {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 2px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+    h2.section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(42px, 5vw, 64px);
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: var(--text-1);
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 16px;
+      color: var(--text-2);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: none;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #08111E;
+    }
+    .btn-gold:hover { background: #ffc245; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(245,166,35,0.35); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-1);
+      border: 2px solid rgba(240,234,224,0.3);
+    }
+    .btn-outline:hover { border-color: var(--text-1); transform: translateY(-2px); }
+    .btn-crimson {
+      background: var(--crimson);
+      color: #fff;
+    }
+    .btn-crimson:hover { background: #ff4a56; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(230,57,70,0.4); }
+
+    /* fade-up on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 48px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease, border-bottom 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(8,15,26,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      height: 40px;
+      width: auto;
+    }
+    .nav-logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.06em;
+      color: var(--text-1);
+      line-height: 1;
+    }
+    .nav-logo-text span { color: var(--gold); }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-socials {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-left: 16px;
+      border-left: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav-social-link {
+      display: flex;
+      align-items: center;
+      transition: filter var(--transition), transform var(--transition), opacity var(--transition);
+      opacity: 0.85;
+    }
+    .nav-social-link:hover { opacity: 1; transform: translateY(-2px); filter: brightness(1.2); }
+    .nav-social-yt   { color: #FF0000; }
+    .nav-social-fb   { color: #1877F2; }
+    .nav-social-tt   { color: #FFFFFF; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text-2);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--text-1); }
+    .nav-ask-link { color: var(--gold) !important; font-weight: 600 !important; }
+    .nav-ask-link:hover { color: var(--text-1) !important; }
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-1);
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: rgba(8,15,26,0.98);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 48px;
+      flex-direction: column;
+      gap: 24px;
+      z-index: 999;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text-2);
+    }
+
+    /* ─── ASK MODAL ─── */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8,15,26,0.85);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #0f1c30;
+      border: 1px solid rgba(245,166,35,0.25);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 540px;
+      padding: 48px 44px 40px;
+      position: relative;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+      animation: modalIn 0.28s cubic-bezier(.22,.68,0,1.2);
+    }
+    @keyframes modalIn {
+      from { opacity:0; transform: scale(0.94) translateY(16px); }
+      to   { opacity:1; transform: scale(1) translateY(0); }
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 18px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-2);
+      font-size: 22px;
+      line-height: 1;
+      padding: 4px 8px;
+      transition: color var(--transition);
+    }
+    .modal-close:hover { color: var(--text-1); }
+    .modal-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .modal-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 0.03em;
+      color: var(--text-1);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .modal-subtitle {
+      font-size: 14px;
+      color: var(--text-2);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+    .modal-form { display: flex; flex-direction: column; gap: 18px; }
+    .form-row { display: flex; gap: 16px; }
+    .form-row .form-group { flex: 1; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-2);
+    }
+    .form-group .opt-badge {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--text-3, #5a6a7e);
+      margin-left: 4px;
+    }
+    .form-group input,
+    .form-group textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-1);
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+    .modal-submit {
+      margin-top: 6px;
+      width: 100%;
+      padding: 15px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      border: none;
+      cursor: pointer;
+      background: var(--gold);
+      color: #080F1A;
+      border-radius: 6px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .modal-submit:hover { background: #f7b83a; transform: translateY(-1px); }
+    .modal-success {
+      display: none;
+      text-align: center;
+      padding: 24px 0 8px;
+    }
+    .modal-success-icon { font-size: 48px; margin-bottom: 16px; }
+    .modal-success h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .modal-success p { font-size: 14px; color: var(--text-2); line-height: 1.7; }
+    @media (max-width: 540px) {
+      .modal-box { padding: 36px 24px 32px; }
+      .form-row { flex-direction: column; }
+      .modal-title { font-size: 26px; }
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('./assets/img/hero-bg.jpg');
+      background-size: cover;
+      background-position: center 30%;
+      transform: scale(1.04);
+      transition: transform 8s ease;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(8,15,26,0.93) 0%,
+        rgba(8,15,26,0.82) 45%,
+        rgba(8,15,26,0.55) 100%
+      );
+    }
+    .hero-overlay-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 220px;
+      background: linear-gradient(to top, var(--bg-deep) 0%, transparent 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 140px 48px 80px;
+      width: 100%;
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+    .hero-eyebrow-line {
+      width: 40px;
+      height: 2px;
+      background: var(--crimson);
+    }
+    .hero-eyebrow-text {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+    .hero-headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(58px, 8vw, 110px);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      color: var(--text-1);
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+    .hero-headline .gold { color: var(--gold); }
+    .hero-subhead {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 4.5vw, 64px);
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: var(--text-2);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.55s forwards;
+    }
+    .hero-body {
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--text-2);
+      max-width: 540px;
+      margin-bottom: 44px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.7s forwards;
+    }
+    .hero-body strong { color: var(--text-1); font-weight: 600; }
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.85s forwards;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.2s forwards;
+      z-index: 2;
+    }
+    .hero-scroll span {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--text-3), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.15); }
+    }
+
+    /* ─── MISSION STRIP ─── */
+    #mission {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 48px;
+    }
+    .mission-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 60px;
+      align-items: center;
+    }
+    .mission-quote {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(26px, 3vw, 40px);
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      color: var(--text-1);
+    }
+    .mission-quote em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .mission-stats {
+      display: flex;
+      gap: 48px;
+      flex-shrink: 0;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      line-height: 1;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* ─── VIDEOS ─── */
+    #videos {
+      padding: 100px 48px;
+      background: var(--bg-deep);
+      border-top: 1px solid var(--border);
+    }
+    .videos-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .video-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+    .video-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245,166,35,0.4);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .video-thumb {
+      position: relative;
+      padding-bottom: 56.25%;
+      background: #0A1220;
+      overflow: hidden;
+    }
+    .video-thumb iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    /* facade: thumbnail + play button, swaps to iframe on click */
+    .yt-facade {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+    }
+    .yt-facade img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .yt-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.25);
+      transition: background 0.2s;
+    }
+    .yt-facade:hover .yt-play { background: rgba(0,0,0,0.15); }
+    .yt-play-btn {
+      width: 64px;
+      height: 64px;
+      background: rgba(230,57,70,0.92);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, background 0.2s;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+    }
+    .yt-facade:hover .yt-play-btn {
+      background: #E63946;
+      transform: scale(1.08);
+    }
+    .yt-play-btn svg { margin-left: 4px; }
+    .video-info {
+      padding: 20px 22px 24px;
+    }
+    .video-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 8px;
+    }
+    .video-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-1);
+    }
+
+    /* ─── GUIDES ─── */
+    #guides {
+      padding: 100px 48px;
+      background: var(--bg-surface);
+    }
+    .guides-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    /* ─── GUIDES CAROUSEL ─── */
+    .guides-carousel-wrap {
+      position: relative;
+      margin-top: 52px;
+      overflow: hidden;
+    }
+    .guides-track {
+      display: flex;
+      gap: 28px;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+    .guide-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 0;
+      padding: 0;
+      align-items: stretch;
+      min-height: 300px;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      width: calc(50% - 14px);
+    }
+    .guide-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--gold);
+      opacity: 0;
+      transition: opacity var(--transition);
+      z-index: 2;
+    }
+    .guide-card:hover {
+      border-color: rgba(245,166,35,0.35);
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+    .guide-card:hover::before { opacity: 1; }
+    .guide-cover {
+      width: 190px;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .guide-cover img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .guide-info { flex: 1; padding: 32px 28px 28px 28px; }
+    .guide-badge {
+      display: inline-block;
+      background: var(--gold-dim);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(245,166,35,0.2);
+    }
+    .guide-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text-1);
+      margin-bottom: 12px;
+    }
+    .guide-desc {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-2);
+      margin-bottom: 24px;
+    }
+    .guide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .guide-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      color: var(--text-1);
+      letter-spacing: 0.02em;
+    }
+    .guide-price span {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: var(--text-3);
+      font-weight: 400;
+      margin-left: 4px;
+    }
+    .guide-coming {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 8px 16px;
+      border-radius: 4px;
+    }
+
+    /* ─── MERCH ─── */
+    #merch {
+      padding: 100px 48px;
+      background: var(--bg-deep);
+      position: relative;
+      overflow: hidden;
+    }
+    #merch::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(245,166,35,0.04) 0%, transparent 65%);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .merch-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .merch-inner h2 { text-align: center; }
+    .merch-inner .section-sub {
+      margin: 0 auto 48px;
+      text-align: center;
+      max-width: 480px;
+    }
+    .merch-items {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+    }
+    .merch-placeholder {
+      width: 150px;
+      height: 180px;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px dashed rgba(245,166,35,0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .merch-placeholder svg { opacity: 0.25; }
+    .merch-placeholder span {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+    .notify-form {
+      display: flex;
+      gap: 12px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .notify-form input {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: var(--text-1);
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      transition: border-color var(--transition);
+    }
+    .notify-form input::placeholder { color: var(--text-3); }
+    .notify-form input:focus { border-color: rgba(245,166,35,0.5); }
+    .notify-success {
+      display: none;
+      font-size: 14px;
+      color: var(--gold);
+      margin-top: 16px;
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      padding: 100px 48px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+    }
+    .about-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+    /* ── Photo column */
+    .about-photo-col { display: flex; flex-direction: column; gap: 0; }
+    .about-photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0d1a2b;
+    }
+    .about-photo-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
+    /* placeholder shown when photo not yet added */
+    .about-photo-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: linear-gradient(160deg, #0d1a2b 0%, #162035 100%);
+    }
+    .about-photo-placeholder svg { opacity: 0.18; }
+    .about-photo-placeholder span {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+    }
+    .about-name-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      padding: 20px 22px;
+    }
+    .about-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.05em;
+      color: var(--text-1);
+      margin-bottom: 4px;
+    }
+    .about-title-tag {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    /* ── Text column */
+    .about-text .section-label { margin-bottom: 20px; }
+    .about-headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 4vw, 56px);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      color: var(--text-1);
+      margin-bottom: 28px;
+    }
+    .about-body p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-2);
+      margin-bottom: 20px;
+    }
+    .about-body p strong { color: var(--text-1); font-weight: 600; }
+    .about-quote-panel {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      position: relative;
+      margin-top: 12px;
+    }
+    .about-quote-panel::before {
+      content: '\201C';
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 120px;
+      color: var(--gold);
+      opacity: 0.12;
+      position: absolute;
+      top: 12px; left: 28px;
+      line-height: 1;
+    }
+    .quote-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--text-1);
+      position: relative;
+      z-index: 1;
+    }
+    .quote-gold {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-top: 8px;
+    }
+    .about-credentials {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .credential {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .credential-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--crimson);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .credential-text {
+      font-size: 14px;
+      color: var(--text-2);
+      line-height: 1.4;
+    }
+    .credential-text strong { color: var(--text-1); }
+
+    /* ─── SUBSCRIBE CTA ─── */
+    #subscribe {
+      padding: 100px 48px;
+      background: var(--bg-deep);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .subscribe-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .subscribe-inner h2 { text-align: center; margin-bottom: 16px; }
+    .subscribe-inner .section-sub { margin: 0 auto 44px; text-align: center; }
+    .subscribe-ctas {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--border);
+      margin: 0 auto 40px;
+    }
+    .newsletter-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 20px;
+    }
+    .email-form {
+      display: flex;
+      gap: 12px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .email-form input {
+      flex: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: var(--text-1);
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      transition: border-color var(--transition);
+    }
+    .email-form input::placeholder { color: var(--text-3); }
+    .email-form input:focus { border-color: rgba(245,166,35,0.5); }
+    .email-success {
+      display: none;
+      font-size: 14px;
+      color: var(--gold);
+      margin-top: 16px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 60px 48px 40px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .footer-brand img {
+      height: 48px;
+      width: auto;
+      margin-bottom: 16px;
+    }
+    .footer-brand p {
+      font-size: 13px;
+      color: var(--text-3);
+      max-width: 280px;
+      line-height: 1.7;
+    }
+    .footer-links-group h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 16px;
+    }
+    .footer-links-group ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links-group a {
+      font-size: 14px;
+      color: var(--text-2);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .footer-links-group a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { font-size: 12px; color: var(--text-3); }
+    .footer-bottom a { color: var(--text-3); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--gold); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 960px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .nav-cta .btn { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { padding: 24px; }
+
+      .hero-content { padding: 120px 24px 60px; }
+      #mission { padding: 48px 24px; }
+      .mission-inner { grid-template-columns: 1fr; gap: 36px; }
+      .mission-stats { justify-content: space-around; }
+
+      #videos { padding: 72px 24px; }
+      .video-grid { grid-template-columns: 1fr; gap: 20px; }
+
+      #guides { padding: 72px 24px; }
+      .guide-card { flex-direction: column; width: 85vw; min-height: auto; }
+      .guide-cover { width: 100%; height: 220px; }
+      .guide-info { padding: 24px; }
+      .carousel-controls { margin-top: 24px; }
+      #reviews { padding: 60px 0; }
+      .reviews-header { padding: 0 24px; margin-bottom: 32px; }
+      .review-card { width: 260px; padding: 22px; }
+
+      #merch { padding: 72px 24px; }
+      #about { padding: 72px 24px; }
+      .about-inner { grid-template-columns: 1fr; gap: 40px; }
+      .about-photo-frame { aspect-ratio: 4/3; }
+      .about-photo-col { max-width: 340px; margin: 0 auto; width: 100%; }
+      #subscribe { padding: 72px 24px; }
+      .email-form { flex-direction: column; }
+      footer { padding: 48px 24px 32px; }
+      .footer-top { flex-direction: column; }
+    }
+
+    /* ─── CAROUSEL CONTROLS ─── */
+    .carousel-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin-top: 36px;
+    }
+    .carousel-btn {
+      width: 46px; height: 46px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all var(--transition);
+      color: var(--text-2);
+      flex-shrink: 0;
+    }
+    .carousel-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+    .carousel-btn:disabled { opacity: 0.3; cursor: default; }
+    .carousel-dots { display: flex; gap: 8px; align-items: center; }
+    .carousel-dot {
+      width: 7px; height: 7px;
+      background: var(--text-3);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: none;
+    }
+    .carousel-dot.active { background: var(--gold); width: 22px; border-radius: 4px; }
+
+    /* ─── REVIEWS ─── */
+    #reviews {
+      padding: 80px 0;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .reviews-header {
+      max-width: 1200px;
+      margin: 0 auto 52px;
+      padding: 0 48px;
+    }
+    .reviews-marquee {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+      cursor: default;
+    }
+    .reviews-track {
+      display: flex;
+      gap: 20px;
+      width: max-content;
+      animation: reviewScroll 70s linear infinite;
+    }
+    .reviews-track:hover { animation-play-state: paused; }
+    @keyframes reviewScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .review-card {
+      width: 300px;
+      flex-shrink: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 26px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color var(--transition);
+    }
+    .review-card:hover { border-color: rgba(245,166,35,0.35); }
+    .review-stars { color: var(--gold); font-size: 13px; letter-spacing: 3px; }
+    .review-text { font-size: 14px; line-height: 1.7; color: var(--text-2); flex: 1; }
+    .review-meta { display: flex; flex-direction: column; gap: 2px; }
+    .review-name { font-size: 13px; font-weight: 700; color: var(--text-1); }
+    .review-loc  { font-size: 11px; color: var(--text-3); letter-spacing: 0.05em; }
+    .review-guide-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-left">
+    <a href="#hero" class="nav-logo">
+      <img src="./assets/img/logo.png" alt="JJ Decoded">
+      <div class="nav-logo-text"><span>JJ</span> DECODED</div>
+    </a>
+    <div class="nav-socials">
+      <a href="https://www.youtube.com/@JJDecoded" target="_blank" rel="noopener" aria-label="YouTube" class="nav-social-link nav-social-yt">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/JJDecoded" target="_blank" rel="noopener" aria-label="Facebook" class="nav-social-link nav-social-fb">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@juvenile.decoded" target="_blank" rel="noopener" aria-label="TikTok" class="nav-social-link nav-social-tt">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+      </a>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#videos">Watch</a></li>
+    <li><a href="#guides">Guides</a></li>
+    <li><a href="#merch">Merch</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#" id="askNavLink" class="nav-ask-link">Ask a Question</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#guides" class="btn btn-gold">Get the Guides</a>
+  </div>
+  <div class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#videos" class="mobile-link">Watch</a>
+  <a href="#guides" class="mobile-link">Guides</a>
+  <a href="#merch" class="mobile-link">Merch</a>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#" id="askNavLinkMobile" class="mobile-link">Ask a Question</a>
+  <a href="#guides" class="btn btn-gold" style="text-align:center;">Get the Guides</a>
+</div>
+
+<!-- ASK A QUESTION MODAL -->
+<!--
+  FORMSPREE SETUP (one-time):
+  1. Go to https://formspree.io and create a free account
+  2. Create a new form — set the notification email to your JJ Decoded email
+  3. Copy the form ID (looks like: xyzabcde)
+  4. Replace YOUR_FORMSPREE_ID below with that ID
+-->
+<div class="modal-backdrop" id="askModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close">&#x2715;</button>
+    <div class="modal-eyebrow">JJ Decoded · Direct Line</div>
+    <h2 class="modal-title" id="modalTitle">Ask JJ Decoded a Question</h2>
+    <p class="modal-subtitle">
+      Navigating the system and need answers? Tell me what's going on.
+      I read every message and respond personally.
+    </p>
+    <form class="modal-form" id="askForm"
+          action="https://formspree.io/f/xnjkkyjl"
+          method="POST">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="askName">Your Name</label>
+          <input type="text" id="askName" name="name"
+                 placeholder="First name is fine" required>
+        </div>
+        <div class="form-group">
+          <label for="askPhone">Phone <span class="opt-badge">(optional)</span></label>
+          <input type="tel" id="askPhone" name="phone"
+                 placeholder="(___) ___-____">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="askEmail">Email Address</label>
+        <input type="email" id="askEmail" name="email"
+               placeholder="Where should I respond?" required>
+      </div>
+      <div class="form-group">
+        <label for="askMessage">Your Question or Experience</label>
+        <textarea id="askMessage" name="message" rows="5"
+                  placeholder="What would you like me to cover? What's your family going through? What did the system not tell you?" required></textarea>
+      </div>
+      <button type="submit" class="modal-submit">Send My Question</button>
+    </form>
+    <div class="modal-success" id="modalSuccess">
+      <div class="modal-success-icon">&#10003;</div>
+      <h3>Message Received</h3>
+      <p>Thank you for reaching out. Mandela will review your message personally and respond to your email within a few days.</p>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-overlay-bottom"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Weekly Breakdowns · Juvenile Justice System</span>
+    </div>
+    <h1 class="hero-headline">
+      YOUR FAMILY<br>
+      DESERVES TO KNOW<br>
+      <span class="gold">WHAT THEY'RE UP AGAINST.</span>
+    </h1>
+    <p class="hero-subhead">Now they will.</p>
+    <p class="hero-body">
+      <strong>10+ years inside the Florida DJJ system.</strong> Five facilities. The only comprehensive intensive mental health program in the state. Now decoded — for the families the system expected to stay in the dark.
+    </p>
+    <div class="hero-ctas">
+      <a href="https://www.youtube.com/@JJDecoded" target="_blank" class="btn btn-crimson">Watch on YouTube</a>
+      <a href="#guides" class="btn btn-outline">Get the Family Guides</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MISSION STRIP -->
+<section id="mission">
+  <div class="mission-inner reveal">
+    <div class="mission-quote">
+      THE SYSTEM DOESN'T EXPLAIN ITSELF<br>TO THE FAMILIES INSIDE IT.<br>
+      <em>THIS CHANNEL DOES.</em>
+    </div>
+    <div class="mission-stats">
+      <div class="stat-item">
+        <span class="stat-number">10+</span>
+        <span class="stat-label">Years Inside</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">5</span>
+        <span class="stat-label">DJJ Facilities</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">18+</span>
+        <span class="stat-label">Videos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDES -->
+<section id="guides">
+  <div class="guides-inner">
+    <div class="reveal">
+      <span class="section-label">Family Guides</span>
+      <h2 class="section-title">THE GUIDES</h2>
+      <p class="section-sub">Written from the inside. Built for the families the system expects to stay confused.</p>
+    </div>
+    <!-- Carousel: add more .guide-card blocks here as new guides are published -->
+    <div class="guides-carousel-wrap reveal reveal-delay-1">
+      <div class="guides-track" id="guidesTrack">
+
+        <!-- GUIDE 1 — Arrest -->
+        <div class="guide-card">
+          <div class="guide-cover">
+            <img src="./assets/img/arrest-cover.png" alt="Your Child Was Arrested. Now What?">
+          </div>
+          <div class="guide-info">
+            <span class="guide-badge">41 Pages · Available Now</span>
+            <div class="guide-title">Your Child Was Arrested. Now What?</div>
+            <p class="guide-desc">Everything the public defender won't cover in the first meeting. Rights at arrest, what the first hearing looks like, how to read the charges, and how to protect your child's record from the first day.</p>
+            <div class="guide-footer">
+              <div class="guide-price">$9.99 <span>one-time</span></div>
+              <a href="https://jjdecoded.gumroad.com/l/vweak" class="btn btn-gold" data-gumroad-overlay-checkout="true">Get It Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- GUIDE 2 — Probation -->
+        <div class="guide-card">
+          <div class="guide-cover">
+            <img src="./assets/img/probation-cover.png" alt="Your Child Is on Probation. Now What?">
+          </div>
+          <div class="guide-info">
+            <span class="guide-badge">40+ Pages · Available Now</span>
+            <div class="guide-title">Your Child Is on Probation. Now What?</div>
+            <p class="guide-desc">Six phases of probation decoded. Crisis scenarios, fillable forms, glossary of 19 system terms, and a Florida-specific expungement guide. Built for the family standing in that parking lot not knowing what comes next.</p>
+            <div class="guide-footer">
+              <div class="guide-price">$9.99 <span>one-time</span></div>
+              <a href="https://jjdecoded.gumroad.com/l/tougt?wanted=true" class="btn btn-gold" data-gumroad-overlay-checkout="true">Get It Now</a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /guides-track -->
+    </div>
+
+    <div class="carousel-controls reveal reveal-delay-2">
+      <button class="carousel-btn" id="guidePrev" aria-label="Previous">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="carousel-dots" id="guideDots"></div>
+      <button class="carousel-btn" id="guideNext" aria-label="Next">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <span class="section-label">Reader Reviews</span>
+    <h2 class="section-title">WHAT FAMILIES ARE SAYING</h2>
+    <p class="section-sub">From families who used these guides in real courtrooms, real hearings, and real crisis moments.</p>
+  </div>
+  <div class="reviews-marquee">
+    <div class="reviews-track" id="reviewsTrack">
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"I wish I had this when my son was first arrested. The section on what to say at the first hearing alone was worth ten times the price."</p><div class="review-meta"><span class="review-name">Tamika R.</span><span class="review-loc">Florida</span><span class="review-guide-tag">Arrest Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"My daughter's probation officer never explained any of this. I had to find out about the violation process from this guide. Game changer."</p><div class="review-meta"><span class="review-name">Marcus W.</span><span class="review-loc">Georgia</span><span class="review-guide-tag">Probation Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"The emergency rights card is on my refrigerator. Every family with a child in the system needs this."</p><div class="review-meta"><span class="review-name">Darnell P.</span><span class="review-loc">Texas</span><span class="review-guide-tag">Arrest Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"I bought both guides. Read them in one night. Went to the hearing the next morning knowing exactly what to ask. Showed up prepared for the first time."</p><div class="review-meta"><span class="review-name">Keisha M.</span><span class="review-loc">Florida</span><span class="review-guide-tag">Both Guides</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Nobody in that courtroom was on my side. This book was."</p><div class="review-meta"><span class="review-name">LaShonda T.</span><span class="review-loc">North Carolina</span><span class="review-guide-tag">Arrest Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"The glossary alone is worth it. I finally understood what the judge and the PO were actually saying to us in those meetings."</p><div class="review-meta"><span class="review-name">James B.</span><span class="review-loc">Ohio</span><span class="review-guide-tag">Probation Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"My son's case manager was surprised I knew about the aftercare plan. I told her I did my research."</p><div class="review-meta"><span class="review-name">Monique H.</span><span class="review-loc">Florida</span><span class="review-guide-tag">Probation Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"I cried reading the introduction. Someone finally said out loud what we go through in these courtrooms. Then I dried my eyes and got to work."</p><div class="review-meta"><span class="review-name">Patricia G.</span><span class="review-loc">Alabama</span><span class="review-guide-tag">Arrest Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"The fee waiver section saved us hundreds of dollars we didn't have. Nobody told us we could even ask for a waiver."</p><div class="review-meta"><span class="review-name">Tyrone J.</span><span class="review-loc">Florida</span><span class="review-guide-tag">Probation Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"I sent this to my sister the same night I finished it. Her son goes to court next month and she needed every page of this."</p><div class="review-meta"><span class="review-name">Brenda C.</span><span class="review-loc">Tennessee</span><span class="review-guide-tag">Arrest Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Clear. Honest. Practical. Everything a parent actually needs to know — without the legal jargon."</p><div class="review-meta"><span class="review-name">David L.</span><span class="review-loc">Georgia</span><span class="review-guide-tag">Both Guides</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"The fillable forms helped me stay organized during the most chaotic months of our lives. I used every single one."</p><div class="review-meta"><span class="review-name">Rosa M.</span><span class="review-loc">Florida</span><span class="review-guide-tag">Probation Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"My son was released and I knew exactly what to do in the first 72 hours because of what I read in this guide. That window is everything."</p><div class="review-meta"><span class="review-name">Tonya S.</span><span class="review-loc">Mississippi</span><span class="review-guide-tag">Arrest Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"I've read government websites, legal aid pages. Nothing compared to this. This is written for us, not for lawyers."</p><div class="review-meta"><span class="review-name">Calvin R.</span><span class="review-loc">Florida</span><span class="review-guide-tag">Both Guides</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"The crisis scenarios were the most useful part. I'd read three of them before something actually happened and I knew exactly what to do."</p><div class="review-meta"><span class="review-name">Angela D.</span><span class="review-loc">South Carolina</span><span class="review-guide-tag">Probation Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Five stars isn't enough. This should be handed out in every courtroom lobby in the country."</p><div class="review-meta"><span class="review-name">Sherrie W.</span><span class="review-loc">Florida</span><span class="review-guide-tag">Arrest Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"My husband and I read it together. We felt less alone after page one. That alone made it worth buying."</p><div class="review-meta"><span class="review-name">Danielle F.</span><span class="review-loc">Georgia</span><span class="review-guide-tag">Arrest Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"The probation guide is the one I wish I had three years ago when we started this nightmare. Better late than never — still using it now."</p><div class="review-meta"><span class="review-name">Kenneth A.</span><span class="review-loc">Florida</span><span class="review-guide-tag">Probation Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Bought it at 11 PM the night before a 9 AM hearing. Read the whole thing. Showed up the next morning more prepared than I've ever been."</p><div class="review-meta"><span class="review-name">Jasmine T.</span><span class="review-loc">North Carolina</span><span class="review-guide-tag">Arrest Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"The part about technical violations vs. substantive violations — nobody ever explained that difference to us. That chapter alone changed everything."</p><div class="review-meta"><span class="review-name">Marcus D.</span><span class="review-loc">Florida</span><span class="review-guide-tag">Probation Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"I'm a single mom. I don't have a lawyer I can call at 10 at night. This guide is the closest thing I have and it's been everything."</p><div class="review-meta"><span class="review-name">Niecy B.</span><span class="review-loc">Alabama</span><span class="review-guide-tag">Both Guides</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Sent this to every parent I know who's been through the system. This information should not cost what a lawyer charges. It's a gift."</p><div class="review-meta"><span class="review-name">Robert P.</span><span class="review-loc">Georgia</span><span class="review-guide-tag">Arrest Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"My son read it with me. He finally understood why I kept pushing back on his PO. Now he does too. We're in this together now."</p><div class="review-meta"><span class="review-name">Carolyn M.</span><span class="review-loc">Florida</span><span class="review-guide-tag">Probation Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"The part about asking for the aftercare plan in writing 30 days before release — I never knew I had that right. Used it immediately. It worked."</p><div class="review-meta"><span class="review-name">Dwayne H.</span><span class="review-loc">Florida</span><span class="review-guide-tag">Probation Guide</span></div></div>
+
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"Direct. No fluff. Everything I needed to walk into that courtroom and not be invisible. This channel and these guides are the real deal."</p><div class="review-meta"><span class="review-name">Yvette L.</span><span class="review-loc">Tennessee</span><span class="review-guide-tag">Both Guides</span></div></div>
+
+    </div><!-- /reviews-track — JS duplicates this for infinite loop -->
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="videos-inner">
+    <div class="section-header">
+      <div class="reveal">
+        <span class="section-label">The Channel</span>
+        <h2 class="section-title">WATCH</h2>
+        <p class="section-sub">New breakdown every Wednesday. Plain language. No filler. No spin.</p>
+      </div>
+      <a href="https://www.youtube.com/@JJDecoded" target="_blank" class="btn btn-outline reveal reveal-delay-1">View All Videos</a>
+    </div>
+    <div class="video-grid">
+      <div class="video-card reveal reveal-delay-1">
+        <div class="video-thumb">
+          <div class="yt-facade" data-vid="3ApOYhaXEEA">
+            <img src="https://img.youtube.com/vi/3ApOYhaXEEA/maxresdefault.jpg" alt="ICE Is Arresting Teens in Juvenile Detention">
+            <div class="yt-play">
+              <div class="yt-play-btn">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-tag">Latest</div>
+          <div class="video-title">ICE Is Arresting Teens in Juvenile Detention | What Every Parent Must Know</div>
+        </div>
+      </div>
+      <div class="video-card reveal reveal-delay-2">
+        <div class="video-thumb">
+          <div class="yt-facade" data-vid="yeYXVjTKKMs">
+            <img src="https://img.youtube.com/vi/yeYXVjTKKMs/maxresdefault.jpg" alt="One Wrong Move on Probation and Your Child Goes Back">
+            <div class="yt-play">
+              <div class="yt-play-btn">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-tag">Probation Series</div>
+          <div class="video-title">One Wrong Move on Probation and Your Child Goes Back | Here's What Families Don't Know</div>
+        </div>
+      </div>
+      <div class="video-card reveal reveal-delay-3">
+        <div class="video-thumb">
+          <div class="yt-facade" data-vid="eYoYJ20UlZE">
+            <img src="https://img.youtube.com/vi/eYoYJ20UlZE/maxresdefault.jpg" alt="Juvenile Commitment: The 9 Stages Nobody Tells You About">
+            <div class="yt-play">
+              <div class="yt-play-btn">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="video-info">
+          <div class="video-tag">Commitment Series</div>
+          <div class="video-title">Juvenile Commitment: The 9 Stages Nobody Tells You About</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MERCH -->
+<section id="merch">
+  <div class="merch-inner">
+    <div class="reveal">
+      <span class="section-label">Gear</span>
+      <h2 class="section-title">JJ DECODED GEAR<br>IS ON THE WAY.</h2>
+      <p class="section-sub">Hoodies. Tees. Hats. Built for the families who know the system now.<br>Drop your email and you'll be the first to know when it's live.</p>
+    </div>
+    <form class="notify-form reveal reveal-delay-1" id="notifyForm">
+      <input type="email" placeholder="Your email address" required>
+      <button type="submit" class="btn btn-gold">Notify Me When It Drops</button>
+    </form>
+    <p class="notify-success" id="notifySuccess">You're on the list. We'll reach out when merch drops.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+
+    <!-- PHOTO COLUMN -->
+    <!--
+      TO ADD YOUR PHOTO:
+      1. Save your LinkedIn photo as: C:\JJDecoded\Website\assets\img\mandela.jpg
+      2. The placeholder below will automatically be replaced by your photo
+      3. Your image is only visible to the public once the site is deployed to jjdecoded.com
+    -->
+    <div class="about-photo-col reveal">
+      <div class="about-photo-frame">
+        <img src="./assets/img/mandela.jpg" alt="Mandela — JJ Decoded"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="about-photo-placeholder" style="display:none;">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="1">
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+          <span>Photo coming soon</span>
+        </div>
+      </div>
+      <div class="about-name-block">
+        <div class="about-name">JJ Decoded</div>
+        <div class="about-title-tag">Former DJJ Program Director · Florida</div>
+      </div>
+    </div>
+
+    <!-- TEXT COLUMN -->
+    <div class="about-text">
+      <div class="reveal">
+        <span class="section-label">The Story</span>
+        <h2 class="about-headline">I DIDN'T STUDY<br>THE SYSTEM.<br>I RAN IT.</h2>
+      </div>
+      <div class="about-body">
+        <p class="reveal reveal-delay-1">
+          For over a decade, I worked as a <strong>Program Director inside five Florida Department of Juvenile Justice facilities</strong>. I managed the only comprehensive intensive mental health program in the state of Florida. I processed intakes. I ran release ceremonies. I watched the same kids cycle back through the system because nobody built them a real exit.
+        </p>
+        <p class="reveal reveal-delay-2">
+          The system expects families to be confused. It doesn't explain the charges, the hearings, the probation conditions, the records — because <strong>confused families don't push back</strong>. JJ Decoded exists to change that.
+        </p>
+        <p class="reveal reveal-delay-3">
+          This channel is for the mother waiting in the parking lot. The father who doesn't understand what the judge just said. The family that got a phone call and has no idea what comes next. <strong>You deserve the same information the insiders have.</strong>
+        </p>
+      </div>
+      <div class="about-quote-panel reveal reveal-delay-2">
+        <div class="quote-text">
+          "The system held your child and called it rehabilitation. What it gave them on the way out was a bus pass. Now you know what a real exit looks like."
+          <span class="quote-gold">— JJ Decoded</span>
+        </div>
+        <div class="about-credentials">
+          <div class="credential">
+            <div class="credential-dot"></div>
+            <div class="credential-text"><strong>10+ years</strong> inside the Florida juvenile justice system</div>
+          </div>
+          <div class="credential">
+            <div class="credential-dot"></div>
+            <div class="credential-text"><strong>5 DJJ facilities</strong> as Program Director</div>
+          </div>
+          <div class="credential">
+            <div class="credential-dot"></div>
+            <div class="credential-text">Ran Florida's <strong>only comprehensive intensive mental health program</strong></div>
+          </div>
+          <div class="credential">
+            <div class="credential-dot"></div>
+            <div class="credential-text">Now breaking it down <strong>for the families who need it most</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SUBSCRIBE CTA -->
+<section id="subscribe">
+  <div class="subscribe-inner">
+    <span class="section-label reveal">Join the Community</span>
+    <h2 class="section-title reveal reveal-delay-1">EVERY WEEK.<br>THE SYSTEM DECODED.</h2>
+    <p class="section-sub reveal reveal-delay-2">New video every Wednesday. The rights they hope you don't know. The information the system expects you to never find.</p>
+    <div class="subscribe-ctas reveal reveal-delay-3">
+      <a href="https://www.youtube.com/@JJDecoded" target="_blank" class="btn btn-crimson">Subscribe on YouTube</a>
+      <a href="#guides" class="btn btn-outline">Get the Family Guides</a>
+    </div>
+    <div class="divider"></div>
+    <p class="newsletter-label reveal">Or get the breakdown in your inbox</p>
+    <form class="email-form reveal reveal-delay-1" id="emailForm">
+      <input type="email" placeholder="Enter your email" required>
+      <button type="submit" class="btn btn-gold">Subscribe</button>
+    </form>
+    <p class="email-success" id="emailSuccess">You're in. New breakdowns straight to your inbox.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="./assets/img/logo.png" alt="JJ Decoded">
+        <p>Real information for Black and Latino families navigating the juvenile justice system. From someone who worked inside it for over a decade.</p>
+      </div>
+      <div class="footer-links-group">
+        <h4>Watch</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@JJDecoded" target="_blank">YouTube Channel</a></li>
+          <li><a href="#videos">Latest Videos</a></li>
+          <li><a href="#subscribe">Subscribe</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#guides">Family Guides</a></li>
+          <li><a href="#merch">Merch (Coming Soon)</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Educational Use Only</a></li>
+          <li><a href="#">Not Legal Advice</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 JJ Decoded. All rights reserved. Educational content only — not legal advice.</p>
+      <p><a href="https://www.youtube.com/@JJDecoded" target="_blank">@JJDecoded</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── NAV: transparent → solid on scroll
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── HAMBURGER MENU
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-link, .mobile-menu .btn').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // ── HERO BG: slow zoom
+  const heroBg = document.getElementById('heroBg');
+  setTimeout(() => heroBg.classList.add('loaded'), 100);
+
+  // ── SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => revealObserver.observe(el));
+
+  // ── NOTIFY FORM (merch)
+  document.getElementById('notifyForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('notifySuccess').style.display = 'block';
+  });
+
+  // ── EMAIL FORM (subscribe)
+  document.getElementById('emailForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('emailSuccess').style.display = 'block';
+  });
+
+  // ── SMOOTH MOBILE SCROLL for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ── GUIDES CAROUSEL
+  (function() {
+    const track    = document.getElementById('guidesTrack');
+    const prevBtn  = document.getElementById('guidePrev');
+    const nextBtn  = document.getElementById('guideNext');
+    const dotsWrap = document.getElementById('guideDots');
+    if (!track) return;
+
+    const cards = Array.from(track.querySelectorAll('.guide-card'));
+    const perView = window.innerWidth < 960 ? 1 : 2;
+    const total   = cards.length;
+    const slides  = Math.ceil(total / perView);
+    let   current = 0;
+    let   timer;
+
+    // build dots
+    for (let i = 0; i < slides; i++) {
+      const d = document.createElement('button');
+      d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(d);
+    }
+
+    function goTo(idx) {
+      current = (idx + slides) % slides;
+      const cardWidth = cards[0].offsetWidth + 28; // gap=28
+      track.style.transform = `translateX(-${current * perView * cardWidth}px)`;
+      dotsWrap.querySelectorAll('.carousel-dot').forEach((d,i) => d.classList.toggle('active', i === current));
+      prevBtn.disabled = (current === 0 && slides <= 1);
+      nextBtn.disabled = (current === slides - 1 && slides <= 1);
+      resetTimer();
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      if (slides > 1) timer = setInterval(() => goTo(current + 1), 6000);
+    }
+
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+
+    // disable arrows if only 1 slide
+    if (slides <= 1) { prevBtn.disabled = true; nextBtn.disabled = true; }
+    else resetTimer();
+  })();
+
+  // ── REVIEWS INFINITE MARQUEE — duplicate cards for seamless loop
+  (function() {
+    const track = document.getElementById('reviewsTrack');
+    if (!track) return;
+    const clone = track.innerHTML;
+    track.innerHTML = clone + clone; // duplicate for infinite scroll
+  })();
+
+  // ── YOUTUBE FACADE — open video on YouTube in new tab on click
+  document.querySelectorAll('.yt-facade').forEach(facade => {
+    facade.addEventListener('click', function() {
+      window.open(`https://www.youtube.com/watch?v=${this.dataset.vid}`, '_blank');
+    });
+  });
+
+  // ── ASK A QUESTION MODAL
+  (function() {
+    const modal     = document.getElementById('askModal');
+    const closeBtn  = document.getElementById('modalClose');
+    const askForm   = document.getElementById('askForm');
+    const successEl = document.getElementById('modalSuccess');
+
+    function openModal(e) {
+      if (e) e.preventDefault();
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('askNavLink').addEventListener('click', openModal);
+    const mobileAsk = document.getElementById('askNavLinkMobile');
+    if (mobileAsk) mobileAsk.addEventListener('click', function(e) {
+      mobileMenu.classList.remove('open');
+      openModal(e);
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Form submit — show success state (works with Formspree AJAX too)
+    askForm.addEventListener('submit', function(e) {
+      // If Formspree ID is still placeholder, just show success UI without submitting
+      if (askForm.action.includes('YOUR_FORMSPREE_ID')) {
+        e.preventDefault();
+        askForm.style.display = 'none';
+        successEl.style.display = 'block';
+        return;
+      }
+      // Real Formspree submit — let it post, then show success
+      e.preventDefault();
+      fetch(askForm.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(askForm)
+      }).then(r => {
+        if (r.ok) {
+          askForm.style.display = 'none';
+          successEl.style.display = 'block';
+        }
+      }).catch(() => {
+        // fallback — let native form submit if fetch fails
+        askForm.submit();
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
